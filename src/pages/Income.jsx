@@ -1,28 +1,135 @@
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { LiaEdit } from "react-icons/lia";
+import { AiTwotoneDelete } from "react-icons/ai";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteTransaction } from "../components/ReduxTooklit";
+import TransactionForm from "../components/TransactionForm";
 
-function Header() {
-  const navigate = useNavigate();
+const Income = ({ editItem, setEditItem, editing, setEditing }) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sortBy, setSortBy] = useState("newest");
 
-  function onLogout() {
-    localStorage.removeItem("user");
-    navigate("/");
-  }
+  const transactions = useSelector(
+    (state) => state.transictionlist.transactions,
+  );
+  const dispatch = useDispatch();
+
+  const filteredTransactions = transactions.filter((transaction) => {
+    const matchsearch =
+      transaction.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      transaction.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      transaction.type.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const isIncome = transaction.type.toLowerCase() === "income";
+    const matchCategory =
+      selectedCategory === "All" || transaction.category === selectedCategory;
+
+    return matchsearch && isIncome && matchCategory;
+  });
+
+  const sortedTransactions = [...filteredTransactions].sort((a, b) => {
+    if (sortBy === "newest") return new Date(b.date) - new Date(a.date);
+    if (sortBy === "oldest") return new Date(a.date) - new Date(b.date);
+    if (sortBy === "high") return b.amount - a.amount;
+    if (sortBy === "low") return a.amount - b.amount;
+    return 0;
+  });
 
   return (
-    <div className="bg-white shadow px-6 py-5 flex justify-between items-center">
-      <h1 className="font-semibold text-lg">Expense Tracker</h1>
+    <div>
+      <div className="bg-white p-5 rounded-xl border shadow">
+        <h2 className="text-2xl font-bold mb-4 text-center">Income List</h2>
+        <div className="flex items-center justify-evenly gap-5 mb-3 flex-wrap">
+          <input
+            type="search"
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="border border-gray-400 px-10 py-2 outline-none rounded"
+            placeholder="Search"
+          />
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="border border-gray-300 px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-blue-400"
+          >
+            <option value="All">All Categories</option>
+            <option value="Food & Dining">Food & Dining</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Bills & Utilities">Bills & Utilities</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+            <option value="Income">Income</option>
+          </select>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="border border-gray-300 px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-purple-400"
+          >
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="high">Amount High → Low</option>
+            <option value="low">Amount Low → High</option>
+          </select>
+        </div>
 
-      <div className="flex items-center gap-4">
-        <span className="text-sm text-gray-600"></span>
-
-        <button
-          onClick={onLogout}
-          className="bg-red-500 text-white px-3 py-2 rounded-lg text-sm hover:bg-red-600"
-        >
-          Logout
-        </button>
+        <table className="w-full flex flex-col gap-4">
+          <tr className="flex justify-around gap-20 font-bold text-xl">
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Change</th>
+          </tr>
+          {sortedTransactions.map((item) => (
+            <tr className="border-b flex justify-around gap-30" key={item.id}>
+              <td>{item.title}</td>
+              <td>{item.amount}</td>
+              <td>{item.category}</td>
+              <td>{item.date}</td>
+              <td>{item.type}</td>
+              <div className="text-2xl flex gap-1">
+                <button className="cursor-pointer">
+                  <LiaEdit
+                    onClick={() => {
+                      setEditItem(item);
+                      setEditing(true);
+                      setShowForm(true);
+                    }}
+                  />
+                </button>
+                <button className="cursor-pointer">
+                  <AiTwotoneDelete
+                    onClick={() => {
+                      alert(
+                        "Are you sure you want to delete this transaction?",
+                      );
+                      dispatch(deleteTransaction(item.id));
+                    }}
+                  />
+                </button>
+              </div>
+            </tr>
+          ))}
+        </table>
       </div>
+
+      {showForm && (
+        <div className="fixed top-0 bg-gray/200 backdrop-blur-sm bg-blend-color-burn w-screen h-screen justify-center items-center flex">
+          <TransactionForm
+            editItem={editItem}
+            setEditItem={setEditItem}
+            editing={editing}
+            setEditing={setEditing}
+            formhide={() => setShowForm(false)}
+          />
+        </div>
+      )}
     </div>
   );
-}
-export default Header;
+};
+
+export default Income;

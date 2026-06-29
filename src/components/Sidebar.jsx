@@ -23,7 +23,7 @@ const Sidebar = () => {
               `p-2 rounded ${isActive ? "bg-blue-600" : "hover:bg-gray-700"}`
             }
           >
-            Income List
+            Expense List
           </Link>
 
           <Link
@@ -32,7 +32,7 @@ const Sidebar = () => {
               `p-2 rounded ${isActive ? "bg-blue-600" : "hover:bg-gray-700"}`
             }
           >
-            Expense List
+            Income List
           </Link>
         </div>
         <div className="flex-1">

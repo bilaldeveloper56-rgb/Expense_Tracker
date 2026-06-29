@@ -17,8 +17,8 @@ function App() {
   const [editItem, setEditItem] = useState(null);
   const [editing, setEditing] = useState(false);
   const user = localStorage.getItem("user");
-// localStorage.clear()
- 
+  // localStorage.clear()
+
   return (
     <div className="flex">
       {/* <Sidebar /> */}
@@ -32,11 +32,41 @@ function App() {
           {/* Layout Route */}
           <Route path="/sidebar" element={<Sidebar />}>
             {/* Nested routes */}
-            <Route index element={<Dashboard />} />
-            <Route path="add" element={<Expanse />} />
-            <Route path="expenses" element={<Income />} />
+            <Route
+              index
+              element={
+                <Dashboard
+                  editItem={editItem}
+                  setEditItem={setEditItem}
+                  editing={editing}
+                  setEditing={setEditing}
+                />
+              }
+            />
+            <Route
+              path="add"
+              element={
+                <Expanse
+                  editItem={editItem}
+                  setEditItem={setEditItem}
+                  editing={editing}
+                  setEditing={setEditing}
+                />
+              }
+            />
+            <Route
+              path="expenses"
+              element={
+                <Income
+                  editItem={editItem}
+                  setEditItem={setEditItem}
+                  editing={editing}
+                  setEditing={setEditing}
+                />
+              }
+            />
           </Route>
-          <Route path="*" element={<NotFound/>}/>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </div>

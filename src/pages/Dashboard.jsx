@@ -74,14 +74,8 @@ function Dashboard({ editItem, setEditItem, editing, setEditing }) {
   }, [transactionmap]);
   return (
     <div className="min-h-screen bg-gray-100 ">
-      <Header />
-        
-   
-      <div className="flex gap-10">
-    <PieChartComponent/>
-    <BarchartComponent/>
-      </div>
-      <LineChartComponent/>
+      <Header onAddTransaction={() => setShowForm(true)} />
+
       <div className="p-4 space-y-4">
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -104,7 +98,7 @@ function Dashboard({ editItem, setEditItem, editing, setEditing }) {
             </h2>
           </div>
         </div>
-  
+
         {/* Placeholder */}
         <div className="bg-white p-5 rounded-xl border shadow">
           <h2 className="text-2xl font-bold mb-4 text-center">
@@ -196,17 +190,8 @@ function Dashboard({ editItem, setEditItem, editing, setEditing }) {
           </table>
         </div>
       </div>
-      <div className="flex items-center justify-center m-4">
-
-       <button
-        onClick={() => setShowForm(true)}
-        className=" bg-blue-600 rounded px-3 py-2 m-2 flex items-center  cursor-pointer text-white "
-      >
-        Transaction Form
-      </button> 
-      </div>
       {showForm && (
-        <div className="fixed  top-0 left-20 bg-gray/200 backdrop-blur-sm bg-blend-color-burn w-screen h-screen justify-center items-center flex">
+        <div className="fixed top-0 left-20 bg-gray/200 backdrop-blur-sm bg-blend-color-burn w-screen h-screen justify-center items-center flex">
           <TransactionForm
             editItem={editItem}
             setEditItem={setEditItem}
@@ -216,6 +201,11 @@ function Dashboard({ editItem, setEditItem, editing, setEditing }) {
           />
         </div>
       )}
+      <div className="flex gap-10">
+        <PieChartComponent />
+        <BarchartComponent />
+      </div>
+      <LineChartComponent />
     </div>
   );
 }
