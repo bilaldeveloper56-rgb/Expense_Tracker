@@ -26,37 +26,55 @@ const Login = () => {
       alert("Login Success");
       navigate("/sidebar");
     } else {
-      alert("User not found. Please register");
+      alert("User not found or credentials invalid. Please check or register.");
       navigate("/");
     }
   };
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 px-4 py-8">
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-10 flex flex-col justify-center items-center   rounded-2xl shadow w-[40%]"
+        className="bg-white p-6 sm:p-10 flex flex-col justify-center items-center rounded-2xl shadow-md w-full max-w-md border border-gray-100"
       >
-        <h2 className="text-3xl font-bold mb-4">Login</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-800">Login</h2>
 
-        <input
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-          className="w-full mb-3 p-2 border border-gray-500 outline-none rounded-lg focus:ring-2 focus:ring-blue-400"
-        />
+        <div className="w-full mb-4">
+          <input
+            name="email"
+            type="email"
+            placeholder="Email"
+            required
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 outline-none rounded-lg focus:ring-2 focus:ring-blue-400 text-sm"
+          />
+        </div>
 
-        <input
-          name="password"
-          placeholder="Password"
-          type="password"
-          onChange={handleChange}
-          className="w-full mb-3 p-2 border border-gray-500 outline-none rounded-lg focus:ring-2 focus:ring-blue-400"
-        />
+        <div className="w-full mb-6">
+          <input
+            name="password"
+            placeholder="Password"
+            type="password"
+            required
+            onChange={handleChange}
+            className="w-full p-3 border border-gray-300 outline-none rounded-lg focus:ring-2 focus:ring-blue-400 text-sm"
+          />
+        </div>
 
-        <button className="w-full bg-green-600 cursor-pointer text-white p-2 rounded">
+        <button className="w-full bg-blue-600 hover:bg-blue-700 transition-colors text-white font-semibold p-3 rounded-lg cursor-pointer text-sm shadow-sm">
           Login
         </button>
+        
+        <p className="mt-4 text-sm text-gray-500">
+          Don't have an account?{" "}
+          <button 
+            type="button"
+            onClick={() => navigate("/")}
+            className="text-blue-600 hover:underline font-medium cursor-pointer"
+          >
+            Register
+          </button>
+        </p>
       </form>
     </div>
   );
